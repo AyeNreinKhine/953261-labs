@@ -30,3 +30,8 @@ I use map when I want to transform every element in an array into a new value of
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+used Gemini to help fix test bugs, explain certain parts, and suggest ideas for the custom function.
+
+
+---
+
