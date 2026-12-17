@@ -16,6 +16,7 @@ const TABLES = [
 function helloRoute(app) {
   app.get("/hello", (req, res) => {
     const message = "Sawasdee from Kad Café";
+    res.send(message);
   });
 }
 
@@ -24,7 +25,7 @@ function itemRoute(app) {
   app.get("/menu/:id", (req, res) => {
     const item = MENU.find((i) => i.id === req.params.id);
     if (!item) {
-      res.status(404).json({ error: "Not on the menu" });
+      return res.status(404).json({ error: "Not on the menu" });
     }
     res.json({ ...item, currency: "THB" });
   });
@@ -32,16 +33,17 @@ function itemRoute(app) {
 
 // ---------- Bug 3: the wrong route answers ----------
 function todayRoute(app) {
-  app.get("/menu/:id", (req, res) => {
-    res.send(`Menu item ${req.params.id}`);
-  });
   app.get("/menu/today", (req, res) => {
     res.send("Today: Khao Soi");
+  });
+  app.get("/menu/:id", (req, res) => {
+    res.send(`Menu item ${req.params.id}`);
   });
 }
 
 // ---------- Bug 4: the order is empty ----------
 function orderRoute(app) {
+  app.use(express.json());
   app.post("/orders", (req, res) => {
     const { name } = req.body;
     res.status(201).send(`Order for ${name}`);
@@ -51,7 +53,7 @@ function orderRoute(app) {
 // ---------- Bug 5: table 2 exists, but nobody finds it ----------
 function tableRoute(app) {
   app.get("/tables/:id", (req, res) => {
-    const table = TABLES.find((t) => t.id === req.params.id);
+    const table = TABLES.find((t) => t.id === Number(req.params.id));
     if (!table) return res.status(404).send("No such table");
     res.send(`Table ${table.id} has ${table.seats} seats`);
   });
